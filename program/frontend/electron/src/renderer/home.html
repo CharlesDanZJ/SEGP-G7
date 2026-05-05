@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://127.0.0.1:*; connect-src 'self' http://127.0.0.1:*; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Facial Recognition System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="app-header">
+      <div></div>
+      <div class="logo">
+        <img src="img/Logo.png"/>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="home-shell">
+        <div class="home-title">Facial Recognition <span class="accent">System</span></div>
+
+        <div class="home-grid">
+          <img src="img/Live Scan (B4).png" id="btn-live" class="home-btn-img" alt="Live Scan" />
+          <img src="img/Upload (B4).png" id="btn-upload" class="home-btn-img" alt="Upload Media" />
+          <img src="img/Import Dataset (B4).png" id="btn-import" class="home-btn-img" alt="Import Dataset" />
+          <img src="img/Info (AI Model) (B4).png" id="btn-info" class="home-btn-img" alt="AI Model" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://127.0.0.1:*; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' http://127.0.0.1:*; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upload Image / Video</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <div class="titlebar-drag"></div>
+  </div>
+
+  <div class="page">
+    <div class="app-header">
+      <div class="header-title small">Upload Image / Video</div>
+      <div class="logo">
+        <img src="img/Logo.png"/>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="media-panel">
+        <div class="preview-card">
+          <div class="preview-wrap corner-frame" id="previewWrap">
+            <div class="c3"></div><div class="c4"></div>
+            <video id="mediaVideo" playsinline style="display:none;"></video>
+            <img id="mediaImg" alt="preview" style="display:none;" />
+            <canvas class="overlay" id="overlay"></canvas>
+            <div class="preview-placeholder" id="mediaPlaceholder">Click Here or Add File Button to Browse<br />IMAGE:<br /> .jpg .jpeg .png .bmp .webp .gif<br />VIDEO:<br /> .mp4 .mov .webm .mkv .m4v</div>
+          </div>
+
+          <div class="video-timeline" id="videoTimeline" style="display:none;">
+            <span class="time-label" id="videoCurrentTime">00:00</span>
+            <input type="range" id="videoSeek" min="0" max="1000" value="0" step="1" aria-label="Video progress" />
+            <span class="time-label" id="videoDuration">00:00</span>
+          </div>
+
+          <div class="bottom-controls">
+            <img src="img/Add File Button.png"         class="action-btn-image" id="btn-add"    title="Add File"/>
+            <img src="img/Play Button.png"             class="action-btn-image" id="btn-play"   title="Play Video"  style="display:none;"/>
+            <img src="img/Pause Button.png"            class="action-btn-image" id="btn-pause"  title="Pause Video" style="display:none;"/>
+            <img src="img/Stop Button.png"             class="action-btn-image" id="btn-stop"   title="Stop Video"  style="display:none;"/>
+            <img src="img/Delete Button (B4).png"      class="action-btn-image" id="btn-delete" title="Delete"      style="display:none;"/>
+            <img src="img/Back Button ver 2 (B4).png"  class="action-btn-image" id="btn-back"   title="Back"/>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <div class="card-title">Faces Detected</div>
+            <div class="card-rule"></div>
+            <div class="status-pill-text pill-yellow" id="statusPill">AWAITING FILE</div>
+          </div>
+
+          <div class="card face-results" id="resultsPanel">
+            <div>
+              <div class="card-title">Match Results</div>
+              <div class="card-rule"></div>
+            </div>
+            <div class="empty-center" id="facesList">Upload File to Begin Analysis</div>
+          </div>
+
+          <img src="img/Run Recognition (Null).png" class="run-wide run-btn-image" id="btn-run" title="Run Recognition"/>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="upload.js"></script>
+</body>
+</html>

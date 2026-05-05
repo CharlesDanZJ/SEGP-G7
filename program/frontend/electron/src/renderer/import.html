@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://127.0.0.1:*; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' http://127.0.0.1:*; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Import Dataset</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <div class="titlebar-drag"></div>
+  </div>
+
+  <div class="page">
+    <div class="app-header">
+      <div class="header-title small">Import Dataset</div>
+      <div class="logo">
+        <img src="img/Logo.png"/>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="import-layout">
+        <div class="card import-top-left">
+          <div class="card-title">Dataset Folder</div>
+          <div class="card-rule"></div>
+          <div class="path-row">
+            <div class="path-display">
+              <span class="path-folder">📁</span>
+              <span class="path-text mono" id="folderPath">C:/project/dataset</span></div>
+              <img src="img/Browse Button (B4).png" class="action-btn-image" id="btn-browse" title="Browse" />
+            </div>
+          <img src="img/Open Dataset Button (B4).png" class="run-wide run-btn-image" id="btn-open-loc" title="Open Dataset Folder" />
+        </div>
+
+        <div class="card import-bottom-left">
+          <div class="card-title">Notes</div>
+          <div class="card-rule"></div>
+          <ul class="notes-list">
+            <li>File name <strong>MUST be unique</strong> within the folder</li>
+            <li>Delete or edit faces directly within the <strong>File Explorer</strong></li>
+            <li>Supported: <strong>JPG, PNG, WEBP</strong></li>
+            <li>Recommended <strong>5 to 20 images</strong> per subject</li>
+          </ul>
+        </div>
+
+        <div class="card import-right">
+          <div class="card-title">Import History</div>
+          <div class="card-rule"></div>
+          <div id="statusBox" class="history-empty">Awaiting folder selection.</div>
+        </div>
+      </div>
+
+      <div class="media-side-footer" style="margin-top: 16px;">
+        <img src="img/Back Button ver 2 (B4).png" class="action-btn-image" id="btn-back" title="Back" />
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="import.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Facial Recognition System Dashboard</title>
+  <link rel="stylesheet" href="/static/dashboard.css?v=28" />
+</head>
+<body>
+  <div class="page">
+    <header class="app-header">
+      <nav class="header-nav">
+        <button class="header-nav-btn active" data-view="live">📹 Live Cameras</button>
+        <button class="header-nav-btn" data-view="review">🎞️ Review Footage</button>
+        <button class="header-nav-btn" data-view="events">🔔 Event Log</button>
+        <button class="header-nav-btn" data-view="people">👤 Manage People</button>
+      </nav>
+      <div class="logo"><img src="/static/img/Logo.png" alt="Logo" /></div>
+    </header>
+
+    <main class="screen">
+      <section class="dashboard-shell">
+        <div class="dashboard-topbar">
+          <div class="dashboard-heading">
+            Facial Recognition <span class="accent">System</span>
+          </div>
+          <div class="dashboard-meta">
+            <div class="cam-workers-ctrl">
+              <button class="cam-workers-btn" id="startCamerasBtn" type="button" data-action="start">Start Camera(s)</button>
+              <div class="cam-workers-badge" id="cameraWorkersStatus">Camera(s) stopped</div>
+            </div>
+            <span class="meta-pill" id="providerPill">Loading...</span>
+            <span class="meta-clock" id="clockEl"></span>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="dashboard-main">
+            <div class="view active" id="view-live">
+              <div class="section-banner">
+                <div>
+                  <div class="section-title">Live Cameras</div>
+                  <div class="section-sub">Watch real-time recognition feeds.</div>
+                </div>
+              </div>
+              <div class="cam-grid" id="camGrid"></div>
+            </div>
+
+            <div class="view" id="view-events">
+              <div class="section-banner">
+                <div>
+                  <div class="section-title">Event Log</div>
+                  <div class="section-sub">Recent detections and camera activity.</div>
+                </div>
+              </div>
+              <div class="stack-list" id="eventsTable"></div>
+            </div>
+
+            <div class="view" id="view-review">
+              <div class="section-banner">
+                <div>
+                  <div class="section-title">Review Footage</div>
+                  <div class="section-sub">Upload a video file and inspect the recognition timeline.</div>
+                </div>
+              </div>
+              <div class="review-upload" id="reviewDropzone">
+                <input type="file" id="reviewFile" accept=".mp4,.avi,.mov,.webm,.mkv,.m4v,video/mp4,video/x-msvideo,video/quicktime,video/webm,video/x-matroska,video/mp4" />
+                <label for="reviewFile">
+                  <div class="drop-icon">🎞️</div>
+                  <div class="drop-title">Click or drag a video file here to review</div>
+                  <p>Supported formats: MP4, AVI, MOV, WEBM, MKV, M4V</p>
+                  <p class="drop-audio-note">⚠ Audio may not play in-browser for AVI and MKV files</p>
+                </label>
+              </div>
+              <div id="reviewProgress" class="review-progress hidden">
+                <div class="row-between">
+                  <span id="reviewStatusText">Processing...</span>
+                  <span id="reviewPct"></span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+              </div>
+              <div id="reviewResult" class="hidden">
+                <div class="review-player">
+                  <img class="review-video" id="reviewVideoEl" src="" alt="Annotated footage" />
+                  <!-- Hidden video element used only for audio playback in sync with the frame player -->
+                  <video id="reviewAudioEl" style="display:none" preload="auto"></video>
+                  <div class="player-controls">
+                    <button class="player-btn" id="reviewPlayPauseBtn" title="Play / Pause">&#9654;</button>
+                    <input type="range" class="player-seek" id="reviewSeekBar" min="0" max="0" value="0" />
+                    <span class="player-time" id="reviewTimeLabel">00:00 / 00:00</span>
+                  </div>
+                </div>
+                <div class="subsection-title">Recognition Timeline</div>
+                <div class="stack-list" id="reviewTimeline"></div>
+              </div>
+            </div>
+
+            <div class="view" id="view-people">
+              <div class="section-banner">
+                <div>
+                  <div class="section-title">Manage People</div>
+                  <div class="section-sub">Import people by selecting a named folder of images.</div>
+                </div>
+                <button class="action-wide compact" id="addPersonBtn" type="button">+ Import Person Folder</button>
+              </div>
+              <div class="people-grid" id="peopleGrid"></div>
+            </div>
+          </section>
+
+          <aside class="dashboard-side card">
+            <div class="card-title">Live Detections</div>
+            <div class="card-rule"></div>
+            <div class="stack-list" id="liveEvents"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="addModal">
+    <div class="modal card">
+      <div class="card-title">Import Person Folder</div>
+      <div class="card-rule"></div>
+      <div class="form-group">
+        <label for="personFolderInput">Person Folder</label>
+        <input type="file" id="personFolderInput" accept="image/*" class="input file-input" webkitdirectory directory multiple />
+        <div class="helper-text">Select one folder named after the person, containing images like img1.jpg or img21.png.</div>
+      </div>
+      <div class="form-group">
+        <label>Selected Folder Name</label>
+        <div class="input static-input" id="selectedFolderName">No folder selected</div>
+      </div>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="cancelAddBtn" type="button">Cancel</button>
+        <button class="action-wide compact" id="confirmAddBtn" type="button">Import Folder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Camera maximize overlay -->
+  <div class="cam-maximize-overlay" id="camMaximizeOverlay">
+    <div class="cam-maximize-topbar">
+      <span class="cam-maximize-name" id="camMaximizeName"></span>
+      <button class="cam-maximize-close" id="camMaximizeClose" title="Close">✕</button>
+    </div>
+    <img class="cam-maximize-feed" id="camMaximizeFeed" src="" alt="" />
+  </div>
+
+  <script src="/static/dashboard.js?v=27"></script>
+</body>
+</html>

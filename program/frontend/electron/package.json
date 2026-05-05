@@ -1,0 +1,13 @@
+{
+  "name": "face-search-electron",
+  "version": "1.0.0",
+  "main": "src/main/main.js",
+  "description": "Electron UI for Live Video Stream Face Search and Tracking System",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^30.0.9"
+  }
+}

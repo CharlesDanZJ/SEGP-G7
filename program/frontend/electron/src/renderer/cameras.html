@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://127.0.0.1:*; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' http://127.0.0.1:*; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Camera Controls</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <div class="titlebar-drag"></div>
+  </div>
+
+  <div class="page">
+    <div class="app-header">
+      <div class="header-title small">Camera Controls</div>
+      <div class="logo">
+        <img src="img/Logo.png"/>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="cameras-popup-layout">
+        <div class="cameras-popup-grid" id="camPopupGrid">
+          <!-- Populated by cameras.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="cameras.js"></script>
+</body>
+</html>

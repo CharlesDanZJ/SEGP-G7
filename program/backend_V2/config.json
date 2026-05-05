@@ -1,0 +1,11 @@
+{
+  "cameras": [
+    { "id": 0, "name": "CAM 1", "source": 0 },
+    { "id": 1, "name": "CAM 2", "source": 1 },
+    { "id": 2, "name": "CAM 3", "source": 2 },
+    { "id": 3, "name": "CAM 4", "source": 3 }
+  ],
+  "det_size": [640, 640],
+  "skip_frames": 2,
+  "db_path": "./database"
+}

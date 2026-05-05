@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# InsightFace model cache
+.insightface/
+
+# Database (user-specific face data)
+program/backend_V2/database/
+
+# Temp review files
+program/backend_V2/tmp_reviews/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Electron build output
+dist/
+out/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Misc
+*.log
+*.part

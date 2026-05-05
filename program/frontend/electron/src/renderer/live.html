@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' http://127.0.0.1:*; img-src 'self' data: blob: http://127.0.0.1:*; media-src 'self' blob:; connect-src 'self' http://127.0.0.1:*; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Scan / Camera Feed</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="titlebar">
+    <div class="titlebar-drag"></div>
+  </div>
+
+  <div class="page">
+    <div class="app-header">
+      <div class="header-title small">Live Scan / Camera Feed</div>
+      <div class="logo">
+        <img src="img/Logo.png"/>
+      </div>
+    </div>
+
+    <div class="screen">
+      <div class="layout-live">
+
+        <!-- Left column: scrollable camera feed list (populated by live.js) -->
+        <div class="live-left">
+          <div class="camera-list" id="cameraList"></div>
+        </div>
+
+        <!-- Right column: results + controls -->
+        <div class="live-right">
+          <div class="card">
+            <div class="card-title">Faces Detected</div>
+            <div class="card-rule"></div>
+            <div class="status-big" id="facesTitle">0</div>
+            <div class="status-sub">FACES IDENTIFIED</div>
+          </div>
+
+          <div class="card face-results">
+            <div>
+              <div class="card-title">Match Results</div>
+              <div class="card-rule"></div>
+            </div>
+            <div id="facesList" class="empty-center">Recognition results appear here.</div>
+          </div>
+
+          <div class="switch-row">
+            <!-- Hidden toggle state tracker — live.js uses this internally for state; not shown to user -->
+            <div id="cameraToggles" style="display:none"></div>
+            <button class="cam-popup-btn" id="btn-cam-popup">Camera Controls</button>
+            <img src="img/Back Button (B4).png" id="btn-back" class="action-btn-img" alt="Back"/>
+          </div>
+
+          <div class="live-footer">
+            <img src="img/Run Recognition (B4).png" id="btn-run" class="action-btn-img live-run" alt="Run Recognition">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-screen camera overlay (shown when user clicks a camera box) -->
+  <div id="camOverlay" class="cam-overlay hidden">
+    <div class="cam-overlay-inner">
+      <img id="camOverlayImg" class="cam-overlay-video" crossorigin="anonymous" alt="" />
+      <canvas id="camOverlayCanvas" class="cam-overlay-canvas" style="display:none"></canvas>
+      <div id="camOverlayLabel" class="cam-overlay-label"></div>
+    </div>
+    <div class="cam-overlay-hint">Click anywhere to close</div>
+  </div>
+
+  <script src="../shared/ui.js"></script>
+  <script src="live.js"></script>
+</body>
+</html>
